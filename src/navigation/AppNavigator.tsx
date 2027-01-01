@@ -109,6 +109,7 @@ export function AppNavigator() {
                 : theme.colors.primary,
             tabBarInactiveTintColor: theme.colors.textMuted,
             tabBarLabelStyle: styles.tabLabel,
+            tabBarItemStyle: styles.tabItem,
             tabBarStyle: hideTabBar ? { display: 'none' } : styles.tabBar,
             tabBarIcon: ({ focused, color, size }) => {
               let iconName: keyof typeof Ionicons.glyphMap;
@@ -151,19 +152,25 @@ const styles = StyleSheet.create({
     backgroundColor: theme.colors.surface,
     borderTopWidth: 1,
     borderTopColor: theme.colors.border,
-    height: Platform.OS === 'ios' ? 84 : 66,
+    height: Platform.OS === 'ios' ? 90 : 82,
     paddingTop: 8,
-    paddingBottom: Platform.OS === 'ios' ? 24 : 10,
+    paddingBottom: Platform.OS === 'ios' ? 24 : 12,
     elevation: 10,
     shadowColor: '#1F1B18',
     shadowOffset: { width: 0, height: -4 },
     shadowOpacity: 0.06,
     shadowRadius: 12,
   },
+  tabItem: {
+    paddingVertical: 4,
+    justifyContent: 'center',
+  },
   tabLabel: {
     fontSize: 12,
+    lineHeight: 16,
     fontWeight: '700',
     marginTop: 2,
+    marginBottom: 4,
   },
   tabBadge: {
     backgroundColor: theme.colors.favourite,

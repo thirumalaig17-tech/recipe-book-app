@@ -29,34 +29,6 @@
     ]
   },
   {
-    "id": "bread-omelette",
-    "name": "Spiced Street-Style Bread Omelette",
-    "imageUrl": "https://www.themealdb.com/images/media/meals/hqaejl1695738653.jpg",
-    "time": "10 min",
-    "servings": 1,
-    "difficulty": "Easy",
-    "category": "Breakfast",
-    "description": "Savory masala eggs folded around toasted buttered bread slices for a quick, filling morning meal.",
-    "ingredients": [
-      "2 eggs",
-      "2 slices white or whole wheat bread",
-      "2 tbsp finely chopped red onion",
-      "1 small green chilli, finely chopped",
-      "2 tbsp fresh coriander leaves, chopped",
-      "1/4 tsp turmeric powder",
-      "1/4 tsp red chilli powder",
-      "1 tbsp butter and salt to taste"
-    ],
-    "steps": [
-      "Crack the eggs into a bowl and whisk with onion, green chilli, coriander, turmeric, chilli powder, and salt.",
-      "Melt half the butter in a flat skillet over medium heat and toast both bread slices lightly.",
-      "Add the remaining butter, pour in the egg mixture, and swirl to coat the pan evenly.",
-      "Before the eggs fully set, dip each bread slice lightly into the wet side and lay them side by side.",
-      "Cook 1 to 2 minutes until the bottom is golden brown, then carefully flip the entire omelette with the bread.",
-      "Fold the overhanging egg edges over the bread, press gently, slice diagonally, and serve hot."
-    ]
-  },
-  {
     "id": "hyderabadi-dum-biryani",
     "name": "Slow-Simmered Hyderabadi Spiced Biryani with Saffron, Fresh Mint & Caramelized Onions",
     "imageUrl": "https://www.themealdb.com/images/media/meals/xrttsx1487339558.jpg",
@@ -84,6 +56,34 @@
       "Scatter the remaining crispy caramelized onions, fresh mint, and a spoonful of ghee over the rice.",
       "Cover tightly with a lid and cook on very low heat (dum) for 20 to 25 minutes until steam rises cleanly.",
       "Rest for 10 minutes off the heat, fluff gently from the side, and serve with cool cucumber raita."
+    ]
+  },
+  {
+    "id": "bread-omelette",
+    "name": "Spiced Street-Style Bread Omelette",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/hqaejl1695738653.jpg",
+    "time": "10 min",
+    "servings": 1,
+    "difficulty": "Easy",
+    "category": "Breakfast",
+    "description": "Savory masala eggs folded around toasted buttered bread slices for a quick, filling morning meal.",
+    "ingredients": [
+      "2 eggs",
+      "2 slices white or whole wheat bread",
+      "2 tbsp finely chopped red onion",
+      "1 small green chilli, finely chopped",
+      "2 tbsp fresh coriander leaves, chopped",
+      "1/4 tsp turmeric powder",
+      "1/4 tsp red chilli powder",
+      "1 tbsp butter and salt to taste"
+    ],
+    "steps": [
+      "Crack the eggs into a bowl and whisk with onion, green chilli, coriander, turmeric, chilli powder, and salt.",
+      "Melt half the butter in a flat skillet over medium heat and toast both bread slices lightly.",
+      "Add the remaining butter, pour in the egg mixture, and swirl to coat the pan evenly.",
+      "Before the eggs fully set, dip each bread slice lightly into the wet side and lay them side by side.",
+      "Cook 1 to 2 minutes until the bottom is golden brown, then carefully flip the entire omelette with the bread.",
+      "Fold the overhanging egg edges over the bread, press gently, slice diagonally, and serve hot."
     ]
   },
   {
