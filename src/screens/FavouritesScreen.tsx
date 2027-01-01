@@ -108,7 +108,9 @@ export function FavouritesScreen() {
             title="No favourites yet"
             message="Tap the heart icon on any recipe you love to save it here for quick access anytime."
             actionLabel="Explore Recipes"
-            onAction={() => navigation.navigate('RecipesTab')}
+            onAction={() =>
+              navigation.navigate('RecipesTab', { screen: 'Home' })
+            }
           />
         }
         contentContainerStyle={styles.listContent}

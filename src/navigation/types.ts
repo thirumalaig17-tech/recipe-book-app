@@ -1,3 +1,5 @@
+import { NavigatorScreenParams } from '@react-navigation/native';
+
 export type RecipesStackParamList = {
   Home: undefined;
   RecipeDetail: { recipeId: string };
@@ -9,6 +11,6 @@ export type FavouritesStackParamList = {
 };
 
 export type RootTabParamList = {
-  RecipesTab: undefined;
-  FavouritesTab: undefined;
+  RecipesTab: NavigatorScreenParams<RecipesStackParamList>;
+  FavouritesTab: NavigatorScreenParams<FavouritesStackParamList>;
 };
