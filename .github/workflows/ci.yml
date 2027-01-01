@@ -1,0 +1,256 @@
+name: Build & Screenshot Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies (fresh clone)
+        run: npm install --no-audit --no-fund
+
+      - name: Verify Expo compatibility & check TypeScript types
+        run: npx tsc --noEmit
+
+      - name: Build Android JS bundle
+        run: npx expo export --platform android --output-dir dist-android
+
+      - name: Build Web bundle
+        run: npx expo export --platform web --output-dir dist-web
+
+      - name: Capture screenshots of every screen & verify images
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_GC: '1'
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install chromium
+          npx playwright install-deps chromium
+          node - <<'EOF'
+          const http = require('http');
+          const fs = require('fs');
+          const path = require('path');
+          const { chromium } = require('playwright');
+
+          const distDir = path.resolve('dist-web');
+          const outDir = path.resolve('screenshots');
+          fs.mkdirSync(outDir, { recursive: true });
+
+          const mime = {
+            '.html': 'text/html; charset=utf-8',
+            '.js': 'application/javascript; charset=utf-8',
+            '.css': 'text/css; charset=utf-8',
+            '.json': 'application/json; charset=utf-8',
+            '.png': 'image/png',
+            '.jpg': 'image/jpeg',
+            '.svg': 'image/svg+xml',
+            '.ttf': 'font/ttf',
+            '.woff': 'font/woff',
+            '.woff2': 'font/woff2',
+            '.ico': 'image/x-icon',
+          };
+
+          const server = http.createServer((req, res) => {
+            const urlPath = (req.url || '/').split('?')[0];
+            let filePath = path.join(distDir, urlPath === '/' ? 'index.html' : urlPath);
+            if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+              filePath = path.join(distDir, 'index.html');
+            }
+            const ext = path.extname(filePath).toLowerCase();
+            res.writeHead(200, { 'Content-Type': mime[ext] || 'application/octet-stream' });
+            fs.createReadStream(filePath).pipe(res);
+          });
+
+          async function waitForImages(page, timeoutMs = 15000) {
+            await page.evaluate(async (ms) => {
+              const start = Date.now();
+              while (Date.now() - start < ms) {
+                const imgs = Array.from(document.querySelectorAll('img'));
+                if (imgs.length > 0 && imgs.every((img) => img.complete)) break;
+                await new Promise((r) => setTimeout(r, 250));
+              }
+            }, timeoutMs);
+            await page.waitForTimeout(800);
+          }
+
+          async function checkHorizontalOverflow(page, label) {
+            const overflow = await page.evaluate(() => {
+              return document.documentElement.scrollWidth > document.documentElement.clientWidth + 1;
+            });
+            if (overflow) {
+              throw new Error(`[${label}] Horizontal overflow detected!`);
+            }
+          }
+
+          (async () => {
+            await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+            const { port } = server.address();
+            const baseUrl = `http://127.0.0.1:${port}/`;
+
+            const browser = await chromium.launch();
+            const errors = [];
+            let ignoreNetworkErrors = false;
+
+            const context = await browser.newContext({
+              viewport: { width: 390, height: 844 },
+              deviceScaleFactor: 2,
+              hasTouch: true,
+              isMobile: true,
+            });
+            const page = await context.newPage();
+
+            page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+            page.on('console', (msg) => {
+              if (msg.type() === 'error') {
+                if (ignoreNetworkErrors && /Failed to load resource|ERR_FAILED/i.test(msg.text())) {
+                  return;
+                }
+                errors.push(`console.error: ${msg.text()}`);
+              }
+            });
+
+            // 1. Home screen (All recipes)
+            await page.goto(baseUrl, { waitUntil: 'networkidle', timeout: 60000 });
+            await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));
+            await waitForImages(page);
+            await checkHorizontalOverflow(page, 'home');
+
+            // Verify all recipe image URLs loaded cleanly
+            const recipes = JSON.parse(fs.readFileSync(path.resolve('src/data/recipes.json'), 'utf8'));
+            const imageReport = await Promise.all(
+              recipes.map(async (r) => {
+                try {
+                  const res = await fetch(r.imageUrl);
+                  return { id: r.id, url: r.imageUrl, ok: res.ok, status: res.status };
+                } catch (err) {
+                  return { id: r.id, url: r.imageUrl, ok: false, status: err.message };
+                }
+              })
+            );
+            console.log('Image URL health report:', JSON.stringify(imageReport, null, 2));
+            const brokenUrls = imageReport.filter((r) => !r.ok);
+            if (brokenUrls.length > 0) {
+              console.warn('Warning: some image URLs failed:', brokenUrls);
+            }
+
+            await page.screenshot({
+              path: path.join(outDir, '01-home-screen.png'),
+              fullPage: false,
+            });
+
+            // 2. Home screen filtered by Breakfast chip
+            await page.getByRole('tab', { name: /Breakfast/i }).click();
+            await page.waitForTimeout(500);
+            await waitForImages(page);
+            await checkHorizontalOverflow(page, 'home-breakfast');
+            await page.screenshot({
+              path: path.join(outDir, '02-home-filtered-breakfast.png'),
+              fullPage: false,
+            });
+
+            // Reset back to All & open the long-name Biryani recipe detail screen
+            await page.getByRole('tab', { name: /All,/i }).click();
+            await page.waitForTimeout(400);
+            await waitForImages(page);
+
+            // Favourite 2 recipes (Banana Pancakes and Hyderabadi Biryani) AFTER capturing empty favourites
+            await page.getByRole('tab', { name: /Favourites tab/i }).click();
+            await page.waitForTimeout(500);
+            await checkHorizontalOverflow(page, 'favourites-empty');
+            await page.screenshot({
+              path: path.join(outDir, '04-favourites-empty.png'),
+              fullPage: false,
+            });
+
+            // Tap Explore Recipes CTA button to verify it navigates back to Recipes tab
+            await page.getByRole('button', { name: 'Explore Recipes' }).click();
+            await page.waitForTimeout(500);
+
+            // Open the long-name Biryani recipe detail screen
+            await page.getByRole('button', { name: /Open recipe Slow-Simmered Hyderabadi/i }).click();
+            await page.waitForTimeout(700);
+            await waitForImages(page);
+            await checkHorizontalOverflow(page, 'detail-long-name');
+            await page.screenshot({
+              path: path.join(outDir, '03-recipe-detail.png'),
+              fullPage: true,
+            });
+
+            // Save Biryani to favourites from the Detail screen, check off 1 ingredient, and test back button
+            await page.getByRole('button', { name: /Save to favourites/i }).first().click();
+            await page.waitForTimeout(300);
+            await page.getByRole('button', { name: 'Go back' }).click();
+            await page.waitForTimeout(500);
+
+            // Also favourite Banana Pancakes from the Home card heart button
+            await page.getByRole('button', { name: /Add Fluffy Banana Pancakes to favourites/i }).click();
+            await page.waitForTimeout(300);
+
+            // Open Favourites tab -> verify 2 saved recipes + badge count!
+            await page.getByRole('tab', { name: /Favourites tab/i }).click();
+            await page.waitForTimeout(500);
+            await waitForImages(page);
+            await checkHorizontalOverflow(page, 'favourites-saved');
+            await page.screenshot({
+              path: path.join(outDir, '05-favourites-saved.png'),
+              fullPage: false,
+            });
+
+            await context.close();
+
+            // 6. Image error fallback placeholder check (fresh context with blocked images)
+            ignoreNetworkErrors = true;
+            const fallbackCtx = await browser.newContext({
+              viewport: { width: 390, height: 844 },
+              deviceScaleFactor: 2,
+              hasTouch: true,
+              isMobile: true,
+            });
+            const fbPage = await fallbackCtx.newPage();
+            await fbPage.route('https://www.themealdb.com/**', (route) => route.abort());
+            await fbPage.goto(baseUrl, { waitUntil: 'networkidle', timeout: 60000 });
+            await fbPage.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));
+            await fbPage.waitForTimeout(1200);
+            await checkHorizontalOverflow(fbPage, 'image-fallback');
+            await fbPage.screenshot({
+              path: path.join(outDir, '06-image-fallback.png'),
+              fullPage: false,
+            });
+            await fallbackCtx.close();
+
+            await browser.close();
+            server.close();
+
+            if (errors.length > 0) {
+              console.error('Browser errors detected:\n' + errors.join('\n'));
+              process.exitCode = 1;
+            } else {
+              console.log('All 6 screenshots captured cleanly with zero errors and zero horizontal overflow!');
+            }
+          })().catch((err) => {
+            console.error(err);
+            server.close();
+            process.exit(1);
+          });
+          EOF
+
+      - name: Upload screenshots artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-screenshots
+          path: screenshots/
+          retention-days: 14

@@ -1,0 +1,288 @@
+[
+  {
+    "id": "banana-pancakes",
+    "name": "Fluffy Banana Pancakes",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/sywswr1511383814.jpg",
+    "time": "20 min",
+    "servings": 2,
+    "difficulty": "Easy",
+    "category": "Breakfast",
+    "description": "Golden, naturally sweet pancakes topped with ripe banana slices and warm maple syrup.",
+    "ingredients": [
+      "1 large ripe banana, mashed",
+      "1 cup all-purpose flour",
+      "1 tbsp baking powder",
+      "1/2 tsp ground cinnamon",
+      "1 egg, lightly beaten",
+      "3/4 cup milk",
+      "1 tbsp melted butter, plus extra for the pan",
+      "2 tbsp maple syrup or honey for serving"
+    ],
+    "steps": [
+      "Mash the ripe banana in a medium mixing bowl until mostly smooth with a few small chunks.",
+      "Whisk in the egg, milk, and melted butter until evenly combined.",
+      "In a separate bowl, stir together the flour, baking powder, cinnamon, and a pinch of salt.",
+      "Fold the dry ingredients into the banana mixture until just combined — avoid overmixing.",
+      "Heat a lightly buttered non-stick skillet over medium heat and ladle 1/4 cup batter per pancake.",
+      "Cook 2 to 3 minutes until bubbles form on top, flip gently, and cook another 1 to 2 minutes until golden.",
+      "Stack warm on a plate and drizzle with maple syrup and extra banana slices."
+    ]
+  },
+  {
+    "id": "bread-omelette",
+    "name": "Spiced Street-Style Bread Omelette",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/hqaejl1695738653.jpg",
+    "time": "10 min",
+    "servings": 1,
+    "difficulty": "Easy",
+    "category": "Breakfast",
+    "description": "Savory masala eggs folded around toasted buttered bread slices for a quick, filling morning meal.",
+    "ingredients": [
+      "2 eggs",
+      "2 slices white or whole wheat bread",
+      "2 tbsp finely chopped red onion",
+      "1 small green chilli, finely chopped",
+      "2 tbsp fresh coriander leaves, chopped",
+      "1/4 tsp turmeric powder",
+      "1/4 tsp red chilli powder",
+      "1 tbsp butter and salt to taste"
+    ],
+    "steps": [
+      "Crack the eggs into a bowl and whisk with onion, green chilli, coriander, turmeric, chilli powder, and salt.",
+      "Melt half the butter in a flat skillet over medium heat and toast both bread slices lightly.",
+      "Add the remaining butter, pour in the egg mixture, and swirl to coat the pan evenly.",
+      "Before the eggs fully set, dip each bread slice lightly into the wet side and lay them side by side.",
+      "Cook 1 to 2 minutes until the bottom is golden brown, then carefully flip the entire omelette with the bread.",
+      "Fold the overhanging egg edges over the bread, press gently, slice diagonally, and serve hot."
+    ]
+  },
+  {
+    "id": "hyderabadi-dum-biryani",
+    "name": "Slow-Simmered Hyderabadi Spiced Biryani with Saffron, Fresh Mint & Caramelized Onions",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/xrttsx1487339558.jpg",
+    "time": "65 min",
+    "servings": 4,
+    "difficulty": "Medium",
+    "category": "Dinner",
+    "description": "Fragrant long-grain basmati rice layered with aromatic spiced filling, saffron milk, and crispy onions.",
+    "ingredients": [
+      "2 cups aged basmati rice, rinsed and soaked 30 min",
+      "500 g protein or mixed hearty vegetables",
+      "1 cup plain yogurt",
+      "2 large onions, thinly sliced and fried golden",
+      "1 tbsp ginger-garlic paste",
+      "2 tsp biryani masala and 1/2 tsp turmeric",
+      "A pinch of saffron strands soaked in 3 tbsp warm milk",
+      "1/2 cup fresh mint and coriander leaves",
+      "2 tbsp ghee and whole spices (bay leaf, cardamom, cloves, cinnamon)"
+    ],
+    "steps": [
+      "Marinate the main filling with yogurt, ginger-garlic paste, biryani masala, turmeric, half the fried onions, mint, and salt for 30 minutes.",
+      "Boil a large pot of salted water with whole spices and cook the soaked basmati rice until 70% tender, then drain.",
+      "Heat ghee in a heavy-bottomed pot and sear the marinated mixture for 6 to 8 minutes until aromatic.",
+      "Spread the parboiled rice evenly over the base, then drizzle saffron milk across the top.",
+      "Scatter the remaining crispy caramelized onions, fresh mint, and a spoonful of ghee over the rice.",
+      "Cover tightly with a lid and cook on very low heat (dum) for 20 to 25 minutes until steam rises cleanly.",
+      "Rest for 10 minutes off the heat, fluff gently from the side, and serve with cool cucumber raita."
+    ]
+  },
+  {
+    "id": "spicy-arrabiata-penne",
+    "name": "Spicy Arrabiata Penne",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg",
+    "time": "25 min",
+    "servings": 3,
+    "difficulty": "Easy",
+    "category": "Lunch",
+    "description": "Al dente penne tossed in a bold garlic, crushed red chilli, and fresh basil tomato sauce.",
+    "ingredients": [
+      "300 g penne pasta",
+      "400 g canned crushed tomatoes",
+      "4 cloves garlic, thinly sliced",
+      "1/2 tsp red pepper flakes (adjust to taste)",
+      "3 tbsp extra-virgin olive oil",
+      "1/2 tsp dried oregano",
+      "A handful of fresh basil leaves, torn",
+      "Grated parmesan and freshly cracked black pepper"
+    ],
+    "steps": [
+      "Bring a large pot of generously salted water to a boil and cook the penne until al dente.",
+      "Reserve 1/2 cup of the starchy pasta water before draining.",
+      "Warm olive oil in a wide skillet over medium heat; gently sauté sliced garlic until fragrant and pale gold.",
+      "Stir in red pepper flakes and dried oregano for 30 seconds to release their aroma.",
+      "Pour in the crushed tomatoes and simmer for 10 to 12 minutes until thickened and glossy.",
+      "Toss the drained penne into the sauce with a splash of pasta water to emulsify.",
+      "Finish off the heat with torn basil leaves, black pepper, and grated parmesan."
+    ]
+  },
+  {
+    "id": "mediterranean-pasta-salad",
+    "name": "Mediterranean Pasta Salad",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/wvqpwt1468339226.jpg",
+    "time": "20 min",
+    "servings": 4,
+    "difficulty": "Easy",
+    "category": "Lunch",
+    "description": "Bright, crunchy pasta bowl loaded with cucumber, tomatoes, olives, feta, and lemon-herb dressing.",
+    "ingredients": [
+      "250 g rotini or fusilli pasta",
+      "1 cup cherry tomatoes, halved",
+      "1 crisp cucumber, diced",
+      "1/2 cup kalamata olives, pitted and sliced",
+      "1/3 cup red onion, finely diced",
+      "100 g feta cheese, crumbled",
+      "3 tbsp olive oil and 2 tbsp fresh lemon juice",
+      "1 tsp dried oregano, salt, and black pepper"
+    ],
+    "steps": [
+      "Cook the pasta in salted boiling water according to package directions until just tender.",
+      "Drain and rinse briefly under cool water so it stays bouncy and chilled.",
+      "Whisk olive oil, lemon juice, oregano, salt, and black pepper in a small jar until emulsified.",
+      "Combine cooled pasta, cherry tomatoes, cucumber, olives, and red onion in a large salad bowl.",
+      "Drizzle the lemon-herb dressing over everything and toss gently to coat.",
+      "Top with crumbled feta cheese and chill for 10 minutes before serving for best flavor."
+    ]
+  },
+  {
+    "id": "golden-dal-fry",
+    "name": "Golden Tadka Dal Fry",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/wuxrtu1483564410.jpg",
+    "time": "35 min",
+    "servings": 4,
+    "difficulty": "Easy",
+    "category": "Dinner",
+    "description": "Creamy comfort lentils finished with a sizzling ghee tempering of cumin, garlic, and red chillies.",
+    "ingredients": [
+      "1 cup yellow split lentils (toor or moong dal)",
+      "1 medium onion, finely chopped",
+      "2 ripe tomatoes, diced",
+      "1 tsp cumin seeds",
+      "4 cloves garlic, minced",
+      "1 tbsp grated fresh ginger",
+      "1/2 tsp turmeric powder and 1 tsp garam masala",
+      "2 tbsp ghee, 2 dried red chillies, and fresh coriander"
+    ],
+    "steps": [
+      "Rinse the lentils thoroughly until the water runs clear, then simmer with 3 cups water and turmeric until creamy.",
+      "Lightly mash a spoonful of lentils with the back of a ladle to give the dal a velvety body.",
+      "Heat half the ghee in a pan, sauté cumin seeds until they crackle, then add onion and cook until golden.",
+      "Stir in ginger, garlic, and diced tomatoes, cooking until soft and glossy.",
+      "Pour in the cooked lentils, season with salt and garam masala, and simmer 5 minutes.",
+      "For the tadka, warm the remaining ghee, sizzle dried red chillies and extra garlic, and pour right over the dal.",
+      "Garnish with chopped fresh coriander and serve with steamed rice or warm flatbread."
+    ]
+  },
+  {
+    "id": "cajun-fish-tacos",
+    "name": "Cajun Spiced Crispy Tacos",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/uvuyxu1503067369.jpg",
+    "time": "25 min",
+    "servings": 3,
+    "difficulty": "Medium",
+    "category": "Snacks",
+    "description": "Zesty spiced filling tucked into warm tortillas with crunchy cabbage slaw and lime crema.",
+    "ingredients": [
+      "6 small corn or flour tortillas",
+      "350 g firm white fish fillets (or crispy tofu strips)",
+      "1 tbsp Cajun seasoning blend",
+      "1 tbsp olive oil",
+      "1 1/2 cups shredded red and green cabbage",
+      "1/3 cup yogurt or sour cream",
+      "1 ripe lime (zest and juice)",
+      "Fresh cilantro and sliced jalapeño for topping"
+    ],
+    "steps": [
+      "Stir yogurt with lime zest, half the lime juice, and a pinch of salt to make quick lime crema.",
+      "Toss shredded cabbage with the remaining lime juice so it stays crisp and bright.",
+      "Pat the fish fillets dry, brush lightly with olive oil, and coat evenly in Cajun seasoning.",
+      "Pan-sear over medium-high heat for 3 to 4 minutes per side until lightly charred and flaky.",
+      "Warm the tortillas briefly in a dry skillet until soft and pliable.",
+      "Layer slaw, flaked Cajun fish, lime crema, jalapeño, and fresh cilantro into each tortilla and serve immediately."
+    ]
+  },
+  {
+    "id": "margherita-pizza",
+    "name": "Classic Margherita Pizza",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/x0lk931587671540.jpg",
+    "time": "30 min",
+    "servings": 2,
+    "difficulty": "Medium",
+    "category": "Snacks",
+    "description": "Crisp golden crust layered with bright tomato sauce, creamy mozzarella, and sweet basil leaves.",
+    "ingredients": [
+      "1 ball fresh pizza dough (about 250 g)",
+      "1/3 cup crushed San Marzano tomatoes",
+      "125 g fresh mozzarella, sliced or torn",
+      "1 tbsp extra-virgin olive oil",
+      "A handful of fresh basil leaves",
+      "1/2 tsp flaky sea salt",
+      "1 tbsp cornmeal or flour for dusting"
+    ],
+    "steps": [
+      "Preheat your oven to its highest setting (240°C / 475°F) with a baking sheet or stone inside.",
+      "Lightly dust a work surface and stretch the pizza dough into a thin 10-inch circle with slightly puffed edges.",
+      "Spread a thin layer of crushed tomatoes seasoned with sea salt, leaving a narrow border.",
+      "Arrange torn mozzarella slices evenly over the sauce so every bite gets melted cheese.",
+      "Slide onto the hot sheet and bake for 10 to 12 minutes until blistered and golden brown.",
+      "Scatter fresh basil leaves and drizzle with olive oil right out of the oven; slice and enjoy hot."
+    ]
+  },
+  {
+    "id": "chocolate-raspberry-brownies",
+    "name": "Fudgy Chocolate Raspberry Brownies",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/vtxyxv1483567157.jpg",
+    "time": "40 min",
+    "servings": 9,
+    "difficulty": "Easy",
+    "category": "Dessert",
+    "description": "Rich, crackly-top dark chocolate squares studded with tart, juicy red raspberries.",
+    "ingredients": [
+      "150 g dark chocolate, chopped",
+      "115 g unsalted butter",
+      "3/4 cup sugar",
+      "2 large eggs, room temperature",
+      "1 tsp vanilla extract",
+      "2/3 cup all-purpose flour",
+      "2 tbsp unsweetened cocoa powder",
+      "3/4 cup fresh raspberries"
+    ],
+    "steps": [
+      "Preheat oven to 180°C (350°F) and line an 8-inch square baking tin with parchment paper.",
+      "Melt dark chocolate and butter together in a heatproof bowl over simmering water, then cool slightly.",
+      "Whisk sugar, eggs, and vanilla vigorously into the warm chocolate until glossy.",
+      "Gently fold in flour, cocoa powder, and a pinch of salt until no dry streaks remain.",
+      "Pour batter into the prepared tin, smooth the top, and press raspberries lightly into the surface.",
+      "Bake for 22 to 26 minutes until the edges are set and the center holds a moist fudge crumb.",
+      "Cool completely in the tin before lifting out and slicing into 9 neat squares."
+    ]
+  },
+  {
+    "id": "peanut-butter-cheesecake",
+    "name": "Creamy Peanut Butter Cheesecake",
+    "imageUrl": "https://www.themealdb.com/images/media/meals/qtuuys1511387068.jpg",
+    "time": "50 min",
+    "servings": 8,
+    "difficulty": "Medium",
+    "category": "Dessert",
+    "description": "Velvety no-stress peanut butter cheesecake over a buttery crushed biscuit crust.",
+    "ingredients": [
+      "180 g digestive biscuits or graham crackers, crushed",
+      "75 g melted butter",
+      "400 g cream cheese, softened",
+      "3/4 cup smooth peanut butter",
+      "2/3 cup powdered sugar",
+      "1 cup chilled heavy whipping cream",
+      "1 tsp vanilla extract",
+      "2 tbsp chopped roasted peanuts for garnish"
+    ],
+    "steps": [
+      "Mix crushed biscuits with melted butter and press firmly into the base of a lined springform pan; chill 15 minutes.",
+      "Beat softened cream cheese, peanut butter, powdered sugar, and vanilla until completely smooth.",
+      "In a separate cold bowl, whip heavy cream to soft peaks.",
+      "Gently fold the whipped cream into the peanut butter mixture until light and airy.",
+      "Spoon the filling over the chilled biscuit crust and smooth the top with a spatula.",
+      "Refrigerate for at least 3 hours (or overnight) until firmly set.",
+      "Release from the pan, sprinkle with roasted peanuts, slice with a warm knife, and serve chilled."
+    ]
+  }
+]

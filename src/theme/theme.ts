@@ -1,0 +1,111 @@
+export const theme = {
+  colors: {
+    background: '#FAF7F2',
+    surface: '#FFFFFF',
+    surfaceMuted: '#F1EAE0',
+    surfaceWarm: '#FFF3EC',
+    primary: '#D95D39',
+    primaryDark: '#B84727',
+    primaryLight: '#FDE8E1',
+    accent: '#2F7D4E',
+    accentLight: '#E6F4EC',
+    favourite: '#E11D48',
+    favouriteLight: '#FFE4E8',
+    textPrimary: '#1F1B18',
+    textSecondary: '#6E655E',
+    textMuted: '#9A9088',
+    textOnPrimary: '#FFFFFF',
+    border: '#E7DFD5',
+    borderStrong: '#D5C9BA',
+    overlay: 'rgba(31, 27, 24, 0.42)',
+    placeholderBg: '#EFE7DC',
+    placeholderIcon: '#B9A898',
+  },
+  spacing: {
+    xs: 4,
+    sm: 8,
+    md: 12,
+    lg: 16,
+    xl: 20,
+    xxl: 28,
+  },
+  radius: {
+    sm: 8,
+    md: 12,
+    lg: 18,
+    xl: 24,
+    full: 999,
+  },
+  typography: {
+    heroTitle: {
+      fontSize: 26,
+      lineHeight: 33,
+      fontWeight: '800' as const,
+      letterSpacing: -0.4,
+    },
+    detailTitle: {
+      fontSize: 24,
+      lineHeight: 31,
+      fontWeight: '800' as const,
+      letterSpacing: -0.3,
+    },
+    sectionTitle: {
+      fontSize: 18,
+      lineHeight: 24,
+      fontWeight: '700' as const,
+    },
+    cardTitle: {
+      fontSize: 16,
+      lineHeight: 22,
+      fontWeight: '700' as const,
+    },
+    body: {
+      fontSize: 15,
+      lineHeight: 22,
+      fontWeight: '400' as const,
+    },
+    bodyMedium: {
+      fontSize: 15,
+      lineHeight: 22,
+      fontWeight: '600' as const,
+    },
+    caption: {
+      fontSize: 13,
+      lineHeight: 18,
+      fontWeight: '500' as const,
+    },
+    badge: {
+      fontSize: 12,
+      lineHeight: 16,
+      fontWeight: '700' as const,
+    },
+  },
+  shadow: {
+    card: {
+      shadowColor: '#1F1B18',
+      shadowOffset: { width: 0, height: 6 },
+      shadowOpacity: 0.08,
+      shadowRadius: 16,
+      elevation: 4,
+    },
+    subtle: {
+      shadowColor: '#1F1B18',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.06,
+      shadowRadius: 8,
+      elevation: 2,
+    },
+  },
+  layout: {
+    maxContentWidth: 960,
+    twoColumnBreakpoint: 680,
+  },
+} as const;
+
+export const CATEGORY_COLORS: Record<string, { bg: string; text: string }> = {
+  Breakfast: { bg: '#FEF3C7', text: '#92400E' },
+  Lunch: { bg: '#E0F2FE', text: '#075985' },
+  Dinner: { bg: '#FDE8E1', text: '#9A3412' },
+  Snacks: { bg: '#E6F4EC', text: '#166534' },
+  Dessert: { bg: '#FCE7F3', text: '#9D174D' },
+};
